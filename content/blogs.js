@@ -10,6 +10,7 @@ window.BLOG_SECTIONS = ["技术", "想法", "书摘"];
 
 window.BLOG_DATA = [
   {
+    slug: "dbms-competition-2026",
     title: "2026 DBMS 赛道参赛总结",
     date: "2026-08-23",
     category: "技术",

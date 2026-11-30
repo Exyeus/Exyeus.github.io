@@ -159,3 +159,9 @@ p, h1, h2, h3, h4, a, button { overflow-wrap: anywhere; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+.table-scroll { overflow: auto; max-width: 100%; }
+.markdown-body table { width: 100%; border-collapse: collapse; }
+.markdown-body th, .markdown-body td { text-align: start; padding: var(--space-2); border-bottom: var(--line-thin) solid var(--color-line); }
+
+.markdown-body h5, .markdown-body h6 { font-size: var(--text-body); line-height: var(--leading-heading); font-weight: var(--weight-bold); letter-spacing: var(--tracking-heading); margin-block: var(--space-5) var(--space-3); }

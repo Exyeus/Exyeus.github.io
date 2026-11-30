@@ -17,7 +17,7 @@
       return items.map(group => `<section class="interest-group ${groupClasses[group.key]}"><h4 class="interest-heading mono">${escapeHtml(group.title)}</h4><ul class="interest-items">${tags(group.items)}</ul></section>`).join("");
     },
     projects: items => items.map(item => `
-      <article class="project-row">
+      <article class="project-row"${item.id ? ` id="${escapeHtml(item.id)}"` : ""}>
         <div class="project-meta mono"><span class="project-period">${escapeHtml(item.period)}</span><span class="project-type">${escapeHtml(item.type)}</span></div>
         <div class="project-body">
           <h3>${escapeHtml(item.title)}</h3>
@@ -32,7 +32,7 @@
       <p class="resource-type mono">${escapeHtml(item.type)}</p>
       <h3>${escapeHtml(item.title)}</h3>
       <p class="resource-description">${escapeHtml(item.description)}</p>
-      <div class="resource-bottom"><a class="resource-open" href="${escapeHtml(item.url)}" target="_blank" rel="noreferrer" aria-label="查看 ${escapeHtml(item.title)} 项目">查看项目 <span aria-hidden="true">↗</span></a></div>
+      <div class="resource-bottom">${item.url ? `<a class="resource-open" href="${escapeHtml(item.url)}" target="_blank" rel="noreferrer" aria-label="查看 ${escapeHtml(item.title)} 项目">查看项目 <span aria-hidden="true">↗</span></a>` : `<span class="project-badge mono">发布入口待补充</span>`}</div>
     </article>`).join(""),
     blogs: items => items.map(blog => `
       <article class="blog-row" data-file="${escapeHtml(blog.file)}" data-title="${escapeHtml(blog.title)}" data-date="${escapeHtml(blog.date)}">

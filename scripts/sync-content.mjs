@@ -8,7 +8,7 @@ import '../assets/templates.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const templates = globalThis.SITE_TEMPLATES;
-export const pages = ['index.html','projects.html','blogs.html','resources.html'];
+export const pages = ['index.html','projects.html','blogs.html','resources.html','article.html'];
 
 function literal(node) {
   if (node.type === 'Literal') return node.value;

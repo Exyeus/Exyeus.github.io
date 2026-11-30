@@ -236,6 +236,9 @@
     setupSectionNavigation();
     const toolbar = $("#blogToolbar");
     if (toolbar) toolbar.hidden = false;
+    const slug = new URLSearchParams(location.search).get("post");
+    const post = blogs.find(blog => blog.slug === slug);
+    if (post && $("#articleDialog")) openArticle(post.file, post.title, post.date);
   }
 
   init();
