@@ -10,19 +10,11 @@ window.BLOG_SECTIONS = ["技术", "想法", "书摘"];
 
 window.BLOG_DATA = [
   {
-    title: "这个主页为什么坚持零构建",
-    date: "2026-08-05",
-    category: "Project",
-    tags: ["GitHub Pages", "HTML", "Design"],
-    summary: "减少依赖、降低部署失败面，并让内容修改退化成最简单的文本编辑。",
-    file: "content/blogs/zero-build-homepage.md"
-  },
-  {
-    title: "系统能力大赛2026-DBMS赛道参赛总结",
+    title: "2026 DBMS 赛道参赛总结",
     date: "2026-08-23",
     category: "技术",
     tags: ["DBMS", "Concurrency Control", "Optimization"],
-    summary: "一些之后应当践行的原则以及配套理论",
+    summary: "复盘 DBMS 竞赛中的协作、性能实验与 WAL / GC 优化方法。",
     file: "content/blogs/2026-数据库赛后总结.md"
   }
 ];

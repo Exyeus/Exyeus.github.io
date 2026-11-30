@@ -1,44 +1,119 @@
-<!doctype html>
-<html lang="zh-CN">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="T_IM 的项目经历。" />
-  <meta name="theme-color" content="#24271E" />
-  <title>T_IM · 项目经历</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="assets/styles.css" />
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="项目、竞赛、研究与工程实践。">
+  <meta name="theme-color" content="#f6f5f1">
+  <title>T_IM · 项目与经历</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="stylesheet" href="assets/swiss-tokens.css?v=c206fa7cd2df">
+  <link rel="stylesheet" href="assets/fonts.css?v=84ae7fe64d20">
+  <link rel="stylesheet" href="assets/styles.css?v=499e1623f786">
 </head>
-<body data-page="projects">
-  <svg class="svg-sprite" aria-hidden="true">
-    <symbol id="icon-home" viewBox="0 0 24 24"><path d="M3.5 10.7 12 3.8l8.5 6.9v8.1a1.7 1.7 0 0 1-1.7 1.7H5.2a1.7 1.7 0 0 1-1.7-1.7z"/><path d="M9.2 20.5v-6.1h5.6v6.1"/></symbol>
-    <symbol id="icon-award" viewBox="0 0 24 24"><circle cx="12" cy="8.3" r="5.2"/><path d="m8.8 12.6-1 8 4.2-2.4 4.2 2.4-1-8"/><path d="m10.1 8.2 1.3 1.3 2.8-2.8"/></symbol>
-    <symbol id="icon-note" viewBox="0 0 24 24"><path d="M6 3.5h9.2l3.8 3.8v13.2H6z"/><path d="M15 3.8v4h3.8M9 12h6M9 15.5h6"/></symbol>
-    <symbol id="icon-tool" viewBox="0 0 24 24"><path d="M14.7 6.1a4.4 4.4 0 0 0-5.8 5.8L3.7 17a2.3 2.3 0 0 0 3.3 3.3l5.1-5.2a4.4 4.4 0 0 0 5.8-5.8l-2.6 2.5-2.7-.5-.5-2.7z"/></symbol>
-    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h14M14 7l5 5-5 5"/></symbol>
-    <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
-    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
-  </svg>
-  <button class="mobile-menu-button" id="mobileMenuButton" aria-label="打开导航" aria-expanded="false"><svg><use href="#icon-menu"></use></svg></button>
-  <aside class="sidebar" id="sidebar">
-    <div class="brand"><a href="index.html" class="brand-mark" aria-label="返回首页">T</a><div><strong id="brandName">T_IM</strong><span id="brandRole">CS Undergraduate</span></div></div>
+<body id="top" data-page="projects" data-design-system="swiss">
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+  <header class="site-header"><div class="site-header-inner">
+    <a class="brand" id="brandName" href="index.html#top" aria-label="T_IM，返回顶部">T_IM</a>
     <nav class="primary-nav" aria-label="主导航">
-      <a href="index.html" class="nav-link"><svg><use href="#icon-home"></use></svg><span>个人信息</span></a>
-      <a href="blogs.html" class="nav-link"><svg><use href="#icon-note"></use></svg><span>Blogs</span></a>
-      <a href="resources.html" class="nav-link"><svg><use href="#icon-tool"></use></svg><span>资源工具</span></a>
-      <a href="projects.html" class="nav-link active"><svg><use href="#icon-award"></use></svg><span>项目经历</span></a>
+        <a href="index.html#about" class="nav-link"><span class="nav-number mono">01</span> 关于</a>
+        <a href="#projects" class="nav-link active" aria-current="page"><span class="nav-number mono">02</span> 经历</a>
+        <a href="index.html#writing" class="nav-link"><span class="nav-number mono">03</span> 写作</a>
+        <a href="index.html#tools" class="nav-link"><span class="nav-number mono">04</span> 工具</a>
     </nav>
-    <div class="sidebar-footer"><p>Plain HTML · Zero build</p><a href="README.md">编辑说明 <svg><use href="#icon-arrow"></use></svg></a></div>
-  </aside>
-  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
-  <main class="main-shell">
-    <section class="page-section content-section standalone-section" id="projects">
-      <div class="section-heading"><div><span class="section-index">01</span><h2>项目经历</h2></div><p>项目、实践与阶段性成果。</p></div>
-      <div class="timeline" id="projectsList"></div>
+  </div></header>
+  <main id="main-content">
+    <section class="page-section editorial-section standalone-section" id="projects" aria-labelledby="projectsTitle">
+      <div class="section-heading">
+        <p class="section-index mono"><span class="section-number">02</span> / PROJECTS</p>
+        <h1 id="projectsTitle">项目与经历</h1>
+      </div>
+      <div class="section-content">
+        <div class="project-list" id="projectsList">
+      <article class="project-row">
+        <div class="project-meta mono"><span class="project-period">2026</span><span class="project-type">COMPETITION</span></div>
+        <div class="project-body">
+          <h3>数据库管理系统设计赛</h3>
+          <p class="project-subtitle">全国大学生计算机系统能力大赛 · 全国总决赛</p>
+          <p class="project-description"><span class="project-role">队长</span> / 负责核心功能实现与调优，完成线下决赛手写功能。 <strong class="project-result mono">TPC-C 吞吐优化</strong></p>
+          <ul class="project-stack"><li class="tag mono">C++</li><li class="tag mono">Buffer Pool</li><li class="tag mono">WAL</li><li class="tag mono">pwrite / fdatasync</li><li class="tag mono">TPC-C</li></ul>
+        </div>
+        <span class="project-badge mono">全国三等奖</span>
+      </article>
+
+      <article class="project-row">
+        <div class="project-meta mono"><span class="project-period">2026</span><span class="project-type">ENGINEERING</span></div>
+        <div class="project-body">
+          <h3>Agent-Native 论文阅读器</h3>
+          <p class="project-subtitle">中国人民大学大学生创业训练 · 国家级立项</p>
+          <p class="project-description"><span class="project-role">技术负责人之一</span> / 参与架构设计，实现 Agent 框架与交互，修复 PDF 选区问题。</p>
+          <ul class="project-stack"><li class="tag mono">Agent Framework</li><li class="tag mono">Context Management</li><li class="tag mono">PDF.js</li><li class="tag mono">UI Engineering</li></ul>
+        </div>
+        <span class="project-badge mono">国家级立项 · 进行中</span>
+      </article>
+
+      <article class="project-row">
+        <div class="project-meta mono"><span class="project-period">2026</span><span class="project-type">COMPETITION</span></div>
+        <div class="project-body">
+          <h3>ASC 世界大学生超级计算机竞赛</h3>
+          <p class="project-subtitle">引力波计算模拟 · CPU 版本</p>
+          <p class="project-description"><span class="project-role">计算优化</span> / 修复程序异常终止，完成部署与 MPI、循环优化。 <strong class="project-result mono">提速 ~20%</strong></p>
+          <ul class="project-stack"><li class="tag mono">HPC</li><li class="tag mono">MPI</li><li class="tag mono">CPU Optimization</li><li class="tag mono">+20% Speedup</li></ul>
+        </div>
+        <span class="project-badge mono">二等奖</span>
+      </article>
+
+      <article class="project-row">
+        <div class="project-meta mono"><span class="project-period">2026</span><span class="project-type">RESEARCH</span></div>
+        <div class="project-body">
+          <h3>AI 生成内容的信息判断与干预</h3>
+          <p class="project-subtitle">中国人民大学第 28 届创新杯</p>
+          <p class="project-description"><span class="project-role">第二作者</span> / 与新闻传播专业同学合作，参与研究设计、访谈及数据分析。</p>
+          <ul class="project-stack"><li class="tag mono">AIGC</li><li class="tag mono">Interview</li><li class="tag mono">Data Analysis</li></ul>
+        </div>
+        <span class="project-badge mono">特等奖</span>
+      </article>
+
+      <article class="project-row">
+        <div class="project-meta mono"><span class="project-period">2025–2026</span><span class="project-type">ENGINEERING</span></div>
+        <div class="project-body">
+          <h3>AI 单词学习工作流</h3>
+          <p class="project-subtitle">北京外国语大学创业实践项目 · 自 2024 年参与研发</p>
+          <p class="project-description"><span class="project-role">技术负责人</span> / 设计并实现 Coze 工作流，制定词汇讲解结构与初版排版。</p>
+          <ul class="project-stack"><li class="tag mono">Coze</li><li class="tag mono">Agent Workflow</li><li class="tag mono">Learning Design</li></ul>
+        </div>
+        <span class="project-badge mono">国家级立项 · 良好结项</span>
+      </article>
+
+      <article class="project-row">
+        <div class="project-meta mono"><span class="project-period">2024–2025</span><span class="project-type">AWARD</span></div>
+        <div class="project-body">
+          <h3>本科生奖学金</h3>
+          <p class="project-subtitle">学习优秀奖学金 · 社会工作与志愿服务骨干奖学金</p>
+
+
+        </div>
+        <span class="project-badge mono">三等奖学金</span>
+      </article>
+
+      <article class="project-row">
+        <div class="project-meta mono"><span class="project-period">2025</span><span class="project-type">CERTIFICATION</span></div>
+        <div class="project-body">
+          <h3>大学英语六级</h3>
+
+          <p class="project-description"> <strong class="project-result mono">621 分</strong></p>
+
+        </div>
+        <span class="project-badge mono">CET-6</span>
+      </article>
+    </div>
+      </div>
     </section>
-    <footer><span id="footerText">Built with plain HTML, CSS and JavaScript.</span><a href="index.html">Home <svg><use href="#icon-arrow"></use></svg></a></footer>
   </main>
-  <script src="content/site.js"></script>
-  <script src="assets/app.js?v=20260826-6"></script>
-</body>
-</html>
+  <footer class="site-footer"><span class="mono">© 2026</span><a href="#top">返回顶部</a></footer>
+
+  <script src="content/site.js?v=48f1fb899747"></script>
+  <script src="assets/templates.js?v=fd07a48acddd"></script>
+  <script src="assets/app.js?v=143f320bbca0"></script>
+
+
+</body></html>

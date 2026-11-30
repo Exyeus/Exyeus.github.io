@@ -1,0 +1,721 @@
+{
+  "name": "T_IM Swiss Editorial",
+  "version": 2,
+  "stylesheets": [
+    "assets/swiss-tokens.css",
+    "assets/fonts.css",
+    "assets/styles.css"
+  ],
+  "pages": [
+    "index.html",
+    "projects.html",
+    "blogs.html",
+    "resources.html"
+  ],
+  "fontStylesheet": "assets/fonts.css",
+  "fontFaces": [
+    {
+      "font-family": "\"Inter\"",
+      "src": "url(\"fonts/InterVariable.woff2\") format(\"woff2\")",
+      "font-style": "normal",
+      "font-weight": "100 900",
+      "font-display": "swap"
+    },
+    {
+      "font-family": "\"JetBrains Mono\"",
+      "src": "url(\"fonts/JetBrainsMono-Regular.woff2\") format(\"woff2\")",
+      "font-style": "normal",
+      "font-weight": "400",
+      "font-display": "swap"
+    }
+  ],
+  "fonts": [
+    {
+      "family": "Inter",
+      "file": "assets/fonts/InterVariable.woff2",
+      "license": "assets/fonts/Inter-OFL.txt"
+    },
+    {
+      "family": "JetBrains Mono",
+      "file": "assets/fonts/JetBrainsMono-Regular.woff2",
+      "license": "assets/fonts/JetBrainsMono-OFL.txt"
+    }
+  ],
+  "tokens": {
+    "--color-bg": "#f6f5f1",
+    "--color-text": "#111111",
+    "--color-muted": "#4a4a4a",
+    "--color-line": "#d8d6ce",
+    "--color-accent": "#d92323",
+    "--color-code": "#eae8e1",
+    "--color-overlay": "rgb(17 17 17 / 60%)",
+    "--font-sans": "\"Inter\", \"Helvetica Neue\", \"Noto Sans SC\", \"PingFang SC\", sans-serif",
+    "--font-mono": "\"JetBrains Mono\", \"IBM Plex Mono\", monospace",
+    "--text-caption": "0.75rem",
+    "--text-tag": "0.8125rem",
+    "--text-small": "0.875rem",
+    "--text-compact": "0.9375rem",
+    "--text-body": "1rem",
+    "--text-lead": "1.25rem",
+    "--text-subheading": "1.5rem",
+    "--text-section": "2rem",
+    "--text-page": "3rem",
+    "--text-display-min": "5.5rem",
+    "--text-display-max": "9rem",
+    "--leading-body": "1.65",
+    "--leading-heading": "1.15",
+    "--leading-display": "1.05",
+    "--leading-ui": "1.5",
+    "--weight-regular": "400",
+    "--weight-medium": "600",
+    "--weight-bold": "700",
+    "--weight-display": "800",
+    "--tracking-body": "0",
+    "--tracking-label": "0.08em",
+    "--tracking-heading": "-0.03em",
+    "--tracking-display": "-0.04em",
+    "--space-0": "0",
+    "--space-1": "0.25rem",
+    "--space-2": "0.5rem",
+    "--space-3": "0.75rem",
+    "--space-4": "1rem",
+    "--space-5": "1.25rem",
+    "--space-6": "1.5rem",
+    "--space-8": "2rem",
+    "--space-10": "2.5rem",
+    "--space-12": "3rem",
+    "--space-16": "4rem",
+    "--space-24": "6rem",
+    "--line-thin": "1px",
+    "--line-strong": "1.5px",
+    "--radius": "0",
+    "--content-width": "82rem",
+    "--reading-width": "64ch",
+    "--control-height": "2.75rem",
+    "--project-date-width": "7rem",
+    "--project-award-width": "10.5rem",
+    "--writing-date-width": "6rem",
+    "--writing-category-width": "2.5rem",
+    "--grid-columns": "12"
+  },
+  "classes": [
+    "active",
+    "article-dialog",
+    "article-dialog-shell",
+    "article-open",
+    "blog-category",
+    "blog-category-controls",
+    "blog-date",
+    "blog-list",
+    "blog-main",
+    "blog-open",
+    "blog-row",
+    "blog-summary",
+    "blog-tags",
+    "brand",
+    "category-create",
+    "dialog-close",
+    "dialog-toolbar",
+    "direction",
+    "direction-name",
+    "direction-number",
+    "disciplines-group",
+    "editorial-section",
+    "empty-state",
+    "filter-delete",
+    "filter-pill",
+    "filter-pill-group",
+    "filter-pills",
+    "focus-heading",
+    "focus-item",
+    "focus-list",
+    "focus-number",
+    "hero",
+    "hero-actions",
+    "hero-directions",
+    "hero-facts",
+    "hero-identity",
+    "interest-grid",
+    "interest-group",
+    "interest-heading",
+    "interest-items",
+    "life-group",
+    "markdown-body",
+    "markdown-byline",
+    "mono",
+    "nav-link",
+    "nav-number",
+    "page-section",
+    "primary-nav",
+    "project-badge",
+    "project-body",
+    "project-description",
+    "project-list",
+    "project-meta",
+    "project-period",
+    "project-result",
+    "project-role",
+    "project-row",
+    "project-stack",
+    "project-subtitle",
+    "project-type",
+    "resource-bottom",
+    "resource-card",
+    "resource-description",
+    "resource-grid",
+    "resource-open",
+    "resource-type",
+    "search-box",
+    "section-content",
+    "section-heading",
+    "section-index",
+    "section-number",
+    "site-footer",
+    "site-header",
+    "site-header-inner",
+    "skip-link",
+    "standalone-section",
+    "tag",
+    "tech-group",
+    "text-link",
+    "toolbar",
+    "writing-toolbar"
+  ],
+  "media": [
+    "(max-width: 80rem)",
+    "(max-width: 64rem)",
+    "(max-width: 48rem)",
+    "(prefers-reduced-motion: reduce)"
+  ],
+  "declarations": {
+    "box-sizing": [
+      "border-box"
+    ],
+    "border-radius": [
+      "var(--radius)"
+    ],
+    "scroll-behavior": [
+      "smooth",
+      "auto"
+    ],
+    "scroll-padding-top": [
+      "var(--space-24)",
+      "calc(var(--space-24) + var(--space-6))"
+    ],
+    "margin": [
+      "0",
+      "var(--space-5) 0"
+    ],
+    "margin-inline": [
+      "auto"
+    ],
+    "margin-top": [
+      "0",
+      "auto",
+      "var(--space-0)",
+      "var(--space-1)",
+      "var(--space-2)",
+      "var(--space-3)",
+      "var(--space-4)",
+      "var(--space-5)",
+      "var(--space-6)",
+      "var(--space-8)",
+      "var(--space-10)",
+      "var(--space-12)",
+      "var(--space-16)",
+      "var(--space-24)"
+    ],
+    "margin-bottom": [
+      "var(--space-0)",
+      "var(--space-1)",
+      "var(--space-2)",
+      "var(--space-3)",
+      "var(--space-4)",
+      "var(--space-5)",
+      "var(--space-6)",
+      "var(--space-8)",
+      "var(--space-10)",
+      "var(--space-12)",
+      "var(--space-16)",
+      "var(--space-24)"
+    ],
+    "margin-block": [
+      "var(--space-0)",
+      "var(--space-1)",
+      "var(--space-2)",
+      "var(--space-3)",
+      "var(--space-4)",
+      "var(--space-5)",
+      "var(--space-6)",
+      "var(--space-8)",
+      "var(--space-10)",
+      "var(--space-12)",
+      "var(--space-16)",
+      "var(--space-24)",
+      "var(--space-3) var(--space-4)",
+      "var(--space-8) var(--space-4)",
+      "var(--space-6) var(--space-3)",
+      "var(--space-5) var(--space-3)"
+    ],
+    "padding": [
+      "0",
+      "var(--space-4)",
+      "var(--space-4) 0 0",
+      "0 var(--space-1)",
+      "var(--space-1) 0",
+      "var(--space-1) var(--space-2)",
+      "var(--space-2) var(--space-3)",
+      "var(--space-3) var(--space-4)",
+      "var(--space-6) var(--space-8) var(--space-8)"
+    ],
+    "padding-block": [
+      "var(--space-0)",
+      "var(--space-1)",
+      "var(--space-2)",
+      "var(--space-3)",
+      "var(--space-4)",
+      "var(--space-5)",
+      "var(--space-6)",
+      "var(--space-8)",
+      "var(--space-10)",
+      "var(--space-12)",
+      "var(--space-16)",
+      "var(--space-24)",
+      "var(--space-8) var(--space-10)",
+      "var(--space-5) var(--space-8)",
+      "var(--space-6) var(--space-8)"
+    ],
+    "padding-top": [
+      "0",
+      "var(--space-0)",
+      "var(--space-1)",
+      "var(--space-2)",
+      "var(--space-3)",
+      "var(--space-4)",
+      "var(--space-5)",
+      "var(--space-6)",
+      "var(--space-8)",
+      "var(--space-10)",
+      "var(--space-12)",
+      "var(--space-16)",
+      "var(--space-24)"
+    ],
+    "padding-bottom": [
+      "var(--space-0)",
+      "var(--space-1)",
+      "var(--space-2)",
+      "var(--space-3)",
+      "var(--space-4)",
+      "var(--space-5)",
+      "var(--space-6)",
+      "var(--space-8)",
+      "var(--space-10)",
+      "var(--space-12)",
+      "var(--space-16)",
+      "var(--space-24)"
+    ],
+    "padding-left": [
+      "var(--space-0)",
+      "var(--space-1)",
+      "var(--space-2)",
+      "var(--space-3)",
+      "var(--space-4)",
+      "var(--space-5)",
+      "var(--space-6)",
+      "var(--space-8)",
+      "var(--space-10)",
+      "var(--space-12)",
+      "var(--space-16)",
+      "var(--space-24)"
+    ],
+    "min-height": [
+      "100vh",
+      "var(--control-height)"
+    ],
+    "min-width": [
+      "0"
+    ],
+    "width": [
+      "min(var(--content-width), calc(100% - var(--space-16)))",
+      "min(var(--content-width), calc(100% - var(--space-8)))",
+      "calc(100% - var(--space-8))",
+      "100%"
+    ],
+    "max-width": [
+      "100%",
+      "var(--reading-width)"
+    ],
+    "max-height": [
+      "calc(100dvh - var(--space-8))"
+    ],
+    "background": [
+      "transparent",
+      "var(--color-bg)",
+      "var(--color-text)",
+      "var(--color-muted)",
+      "var(--color-line)",
+      "var(--color-accent)",
+      "var(--color-code)",
+      "var(--color-overlay)"
+    ],
+    "color": [
+      "inherit",
+      "var(--color-text)",
+      "var(--color-muted)",
+      "var(--color-accent)",
+      "var(--color-bg)"
+    ],
+    "border": [
+      "0",
+      "var(--line-thin) solid var(--color-text)",
+      "var(--line-thin) solid var(--color-line)"
+    ],
+    "border-top": [
+      "0",
+      "var(--line-thin) solid var(--color-line)",
+      "var(--line-strong) solid var(--color-text)"
+    ],
+    "border-bottom": [
+      "var(--line-strong) solid var(--color-text)",
+      "var(--line-thin) solid transparent",
+      "var(--line-thin) solid var(--color-line)"
+    ],
+    "border-left": [
+      "0",
+      "var(--line-strong) solid var(--color-text)"
+    ],
+    "border-color": [
+      "var(--color-text)",
+      "var(--color-muted)",
+      "var(--color-accent)"
+    ],
+    "border-bottom-color": [
+      "var(--color-accent)"
+    ],
+    "outline": [
+      "var(--line-strong) solid var(--color-accent)"
+    ],
+    "outline-offset": [
+      "var(--space-1)"
+    ],
+    "font-family": [
+      "var(--font-sans)",
+      "var(--font-mono)"
+    ],
+    "font-size": [
+      "var(--text-caption)",
+      "var(--text-tag)",
+      "var(--text-small)",
+      "var(--text-compact)",
+      "var(--text-body)",
+      "var(--text-lead)",
+      "var(--text-subheading)",
+      "var(--text-section)",
+      "var(--text-page)",
+      "clamp(var(--text-display-min), 10vw, var(--text-display-max))"
+    ],
+    "font-weight": [
+      "var(--weight-regular)",
+      "var(--weight-medium)",
+      "var(--weight-bold)",
+      "var(--weight-display)"
+    ],
+    "line-height": [
+      "var(--leading-body)",
+      "var(--leading-heading)",
+      "var(--leading-display)",
+      "var(--leading-ui)"
+    ],
+    "letter-spacing": [
+      "var(--tracking-body)",
+      "var(--tracking-label)",
+      "var(--tracking-heading)",
+      "var(--tracking-display)"
+    ],
+    "font": [
+      "inherit"
+    ],
+    "font-variant-numeric": [
+      "tabular-nums"
+    ],
+    "text-align": [
+      "start"
+    ],
+    "text-decoration": [
+      "none",
+      "underline"
+    ],
+    "text-underline-offset": [
+      "var(--space-1)"
+    ],
+    "overflow-wrap": [
+      "anywhere"
+    ],
+    "overflow": [
+      "hidden",
+      "auto"
+    ],
+    "white-space": [
+      "nowrap"
+    ],
+    "display": [
+      "none",
+      "block",
+      "flex",
+      "inline-flex",
+      "grid"
+    ],
+    "position": [
+      "fixed",
+      "sticky"
+    ],
+    "top": [
+      "0",
+      "var(--space-2)"
+    ],
+    "left": [
+      "var(--space-2)"
+    ],
+    "z-index": [
+      "1",
+      "10",
+      "20"
+    ],
+    "clip-path": [
+      "none",
+      "inset(100%)"
+    ],
+    "cursor": [
+      "pointer"
+    ],
+    "align-items": [
+      "start",
+      "center",
+      "baseline"
+    ],
+    "align-self": [
+      "start"
+    ],
+    "justify-content": [
+      "end",
+      "space-between"
+    ],
+    "justify-self": [
+      "start",
+      "end"
+    ],
+    "flex-wrap": [
+      "wrap"
+    ],
+    "flex-direction": [
+      "column"
+    ],
+    "flex-shrink": [
+      "0"
+    ],
+    "gap": [
+      "var(--space-0)",
+      "var(--space-1)",
+      "var(--space-2)",
+      "var(--space-3)",
+      "var(--space-4)",
+      "var(--space-5)",
+      "var(--space-6)",
+      "var(--space-8)",
+      "var(--space-10)",
+      "var(--space-12)",
+      "var(--space-16)",
+      "var(--space-24)",
+      "var(--space-2) var(--space-4)"
+    ],
+    "list-style": [
+      "none"
+    ],
+    "grid-template-columns": [
+      "1fr",
+      "1fr auto",
+      "repeat(12, minmax(0, 1fr))",
+      "repeat(3, minmax(0, 1fr))",
+      "repeat(2, minmax(0, 1fr))",
+      "var(--space-8) minmax(0, 1fr)",
+      "var(--project-date-width) minmax(0, 1fr)",
+      "var(--project-date-width) minmax(0, 1fr) var(--project-award-width)",
+      "var(--writing-date-width) var(--writing-category-width) minmax(0, 1fr) auto"
+    ],
+    "grid-column": [
+      "auto",
+      "span 4",
+      "5 / span 8",
+      "1 / -1",
+      "2"
+    ]
+  },
+  "typography": [
+    {
+      "selector": "body, .hero-facts, .focus-item p, .resource-description, .markdown-body p:not(.markdown-byline), .markdown-body li",
+      "size": 16,
+      "leading": 1.65
+    },
+    {
+      "selector": ".project-description, .blog-summary",
+      "size": 15,
+      "leading": 1.65
+    },
+    {
+      "selector": ".brand",
+      "size": 20,
+      "leading": 1.15,
+      "weight": 800,
+      "tracking": -0.04
+    },
+    {
+      "selector": ".direction-name",
+      "size": 32,
+      "mobileSize": 24,
+      "leading": 1.15,
+      "weight": 700,
+      "tracking": -0.03
+    },
+    {
+      "selector": ".section-heading h1, .section-heading h2, .markdown-body h1",
+      "size": 32,
+      "leading": 1.15,
+      "weight": 700,
+      "tracking": -0.03
+    },
+    {
+      "selector": ".focus-heading, .project-body h3, .blog-main h3, .markdown-body h3",
+      "size": 20,
+      "leading": 1.15,
+      "weight": 700,
+      "tracking": -0.03
+    },
+    {
+      "selector": ".resource-card h3, .markdown-body h2",
+      "size": 24,
+      "leading": 1.15,
+      "weight": 700,
+      "tracking": -0.03
+    },
+    {
+      "selector": ".nav-link, .text-link, .resource-open, .blog-open, .filter-pill, .filter-delete, .category-create, .dialog-close, .project-subtitle",
+      "size": 14,
+      "leading": 1.5
+    },
+    {
+      "selector": ".section-index, .direction-number, .nav-number, .interest-heading, .tag:not(.blog-tags .tag):not(.life-group .tag), .project-meta, .project-badge",
+      "size": 13,
+      "leading": 1.5,
+      "mono": true
+    },
+    {
+      "selector": ".focus-number",
+      "size": 13,
+      "leading": 1.65,
+      "mono": true
+    },
+    {
+      "selector": ".blog-date, .blog-category, .resource-type, .project-type, .blog-tags .tag, .markdown-byline",
+      "size": 12,
+      "leading": 1.5,
+      "mono": true
+    },
+    {
+      "selector": ".life-group .tag",
+      "size": 14,
+      "leading": 1.5,
+      "mono": true
+    },
+    {
+      "selector": ".markdown-body code",
+      "size": 14,
+      "leading": 1.65,
+      "mono": true
+    }
+  ],
+  "monoSelector": ".mono, time, code, pre, kbd, samp",
+  "fontSizes": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    20,
+    24,
+    32,
+    48
+  ],
+  "leading": [
+    1.05,
+    1.15,
+    1.5,
+    1.65
+  ],
+  "weights": [
+    400,
+    600,
+    700,
+    800
+  ],
+  "display": {
+    "selector": ".hero h1",
+    "min": 88,
+    "max": 144,
+    "leading": 1.05,
+    "weight": 800,
+    "tracking": -0.04
+  },
+  "sections": [
+    {
+      "id": "about",
+      "number": "01",
+      "label": "关于",
+      "index": "ABOUT"
+    },
+    {
+      "id": "projects",
+      "number": "02",
+      "label": "经历",
+      "index": "PROJECTS"
+    },
+    {
+      "id": "writing",
+      "number": "03",
+      "label": "写作",
+      "index": "WRITING"
+    },
+    {
+      "id": "tools",
+      "number": "04",
+      "label": "工具",
+      "index": "TOOLS"
+    }
+  ],
+  "prohibitedCopy": [
+    "HELLO, I AM",
+    "构建系统，理解人",
+    "BEYOND THE SCREEN",
+    "观察 · 思考 · 记录",
+    "Open to learning",
+    "A LITTLE ABOUT ME",
+    "在系统里寻找秩序",
+    "在生活里保持好奇",
+    "寻找问题的锚点",
+    "NOTES IN PUBLIC",
+    "SMALL TOOLS, REAL PROBLEMS",
+    "理解人之为人",
+    "热衷于",
+    "探索边界",
+    "Learning in public"
+  ],
+  "accentSelector": ".section-number, .nav-link, .text-link, .resource-open, .blog-open, .project-result, .markdown-body a, .filter-pill, .filter-delete, .category-create",
+  "viewports": [
+    320,
+    390,
+    768,
+    1024,
+    1025,
+    1280,
+    1440
+  ]
+}

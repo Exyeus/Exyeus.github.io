@@ -1,101 +1,102 @@
 /*
- * 个人主页主配置
- * 修改这里即可更新个人信息、项目经历、研究方向和资源工具。
- * 保持字段名不变；数组中的对象可自由增删、复制和排序。
+ * 正式页面的唯一内容源。身份事实只在首页 Hero 呈现。
+ * period 保留已确认的时间精度；获得真实月份后再填写 YYYY.MM，不推测日期。
+ * 可在 profile.links 增加公开邮箱：{ label: "Email", url: "mailto:..." }。
  */
 window.SITE_DATA = {
   profile: {
     name: "T_IM",
-    shortName: "T",
-    role: "Computer Science Undergraduate",
-    eyebrow: "HELLO, I AM",
-    intro: "",
-    status: "Open to learning & collaboration",
-    tags: ["Database", "Agent Memory", "Computer System", "Vibe Coding", "羽毛球",
-           "音乐", "昆虫", "观鸟", "阅读", "心理学", "经济学", "哲学", "商学", "传播学", "Research"
+    identity: "中国人民大学 · 计算机科学本科生 · 北京",
+    directions: ["Database Systems", "Agent Memory", "AI Infra & HPC"],
+    links: [{ label: "GitHub", url: "https://github.com/Exyeus" }]
+  },
+  about: {
+    focus: [
+      "在 AI Infra、Database、Agent 与 VLM/VLA 中明确长期研究方向。",
+      "系统阅读西方哲学，建立分析问题的理论框架。",
+      "调整学习计划与生活节律，提高高强度任务下的执行效率。"
     ],
-    facts: [
-      { label: "School", value: "Renmin University of China" },
-      { label: "Major", value: "Computer Science" },
-      { label: "Focus", value: "Database · Agent Memory" },
-      { label: "Location", value: "Beijing, China" }
-    ],
-    actions: [
-      { label: "GitHub", url: "https://github.com/Exyeus", icon: "github", primary: true },
-      { label: "Blogs", url: "blogs.html", icon: "note" },
-      { label: "Resources", url: "resources.html", icon: "tool" }
+    groups: [
+      { key: "tech", title: "TECH & SYSTEMS", items: ["Database Systems", "Agent Memory", "Computer Systems", "AI Infra", "Vibe Coding"] },
+      { key: "disciplines", title: "DISCIPLINES", items: ["哲学", "心理学", "经济学", "商学", "传播学"] },
+      { key: "life", title: "OFFLINE / LIFE", items: ["羽毛球", "观鸟", "昆虫", "音乐", "阅读"] }
     ]
   },
-
-  about: [
-    {
-      kicker: "综合",
-      title: "近期关注点",
-      text: "通过学习西方哲学试着让自己的一些思考已久的问题得到一个锚点，并拥有解释一些现象的理论。\n用一些更有效的方式来提升对于快节奏生活的抗性。\n理解人之为人。\n在 AI Infra、Agent、Database、VLM/VLA等浅涉的科研领域确定发力方向。"
-    }
-  ],
-
   projects: [
     {
-      year: "2026",
-      title: "全国大学生计算机系统能力大赛 · 数据库管理系统设计赛全国总决赛",
-      description: "作为队长参赛，参与完成了大部分功能的调优与正确实现，在决赛性能优化阶段做出了一些重要改进以在 TPC-C 类测试下提升每分钟处理事务数。优化方法包括测试 Buffer Pool 大小、\
-      测试 Replacer、改用 pwrite、fdatasync 等轻量化/适于并发的系统调用、GC 的分批执行、WAL的策略更改等等。在线下决赛成功通过手写实现功能。",
+      period: "2026", type: "COMPETITION",
+      title: "数据库管理系统设计赛",
+      subtitle: "全国大学生计算机系统能力大赛 · 全国总决赛",
+      role: "队长",
+      description: "负责核心功能实现与调优，完成线下决赛手写功能。",
+      result: "TPC-C 吞吐优化",
+      stack: ["C++", "Buffer Pool", "WAL", "pwrite / fdatasync", "TPC-C"],
       badge: "全国三等奖"
     },
     {
-      year: "2026",
-      title: "中国人民大学大学生创业训练",
-      description: "作为技术方面负责人之一，研发一个 Agent Native 的 Paper 阅读器，参与结构设计，负责 Agent 框架构建与 UI 优化。对于数据可视化、Agent框架/上下文管理、PDF应用可视化开发经验（克服了 PDF.js 的一些选区问题）",
-      badge: "国家级立项-推进中······"
+      period: "2026", type: "ENGINEERING",
+      title: "Agent-Native 论文阅读器",
+      subtitle: "中国人民大学大学生创业训练 · 国家级立项",
+      role: "技术负责人之一",
+      description: "参与架构设计，实现 Agent 框架与交互，修复 PDF 选区问题。",
+      result: "",
+      stack: ["Agent Framework", "Context Management", "PDF.js", "UI Engineering"],
+      badge: "国家级立项 · 进行中"
     },
     {
-      year: "2026",
+      period: "2026", type: "COMPETITION",
       title: "ASC 世界大学生超级计算机竞赛",
-      description: "几乎完全负责修复优化引力波计算模拟程序纯CPU版本（本年赛题第四题）。完成了本题在实验室提供服务器上面的部署运行，通过 MPI、循环优化等方式，将本题成功从异常终止中修复，并提速约20%。",
+      subtitle: "引力波计算模拟 · CPU 版本",
+      role: "计算优化",
+      description: "修复程序异常终止，完成部署与 MPI、循环优化。",
+      result: "提速 ~20%",
+      stack: ["HPC", "MPI", "CPU Optimization", "+20% Speedup"],
       badge: "二等奖"
     },
     {
-      year: "2026",
-      title: "中国人民大学第28届创新杯课外学术科技作品竞赛",
-      description: "作为第二作者，与新闻传播的同学合作研究了AI生成内容的信息判断路径与干预节点。在项目中负责了思路设计、部分对家人的访谈、数据处理与结论导出",
+      period: "2026", type: "RESEARCH",
+      title: "AI 生成内容的信息判断与干预",
+      subtitle: "中国人民大学第 28 届创新杯",
+      role: "第二作者",
+      description: "与新闻传播专业同学合作，参与研究设计、访谈及数据分析。",
+      result: "",
+      stack: ["AIGC", "Interview", "Data Analysis"],
       badge: "特等奖"
     },
     {
-      year: "2026",
-      title: "2025-2026 北京外国语大学大创-创业实践项目",
-      description: "作为技术方面的总负责人，从 2024 年起尝试用AI赋能单词学习参与单词讲解模式的设计，负责基于Coze的Agent工作流设计与实现。同时基于自己的英语与美术学习经验，确定了单词讲解的内容、风格以及初代的排版方式",
-      badge: "国家级立项 & 良好结项"
+      period: "2025–2026", type: "ENGINEERING",
+      title: "AI 单词学习工作流",
+      subtitle: "北京外国语大学创业实践项目 · 自 2024 年参与研发",
+      role: "技术负责人",
+      description: "设计并实现 Coze 工作流，制定词汇讲解结构与初版排版。",
+      result: "",
+      stack: ["Coze", "Agent Workflow", "Learning Design"],
+      badge: "国家级立项 · 良好结项"
     },
     {
-      year: "2024-2025",
-      title: "本科生学习优秀奖学金 社会工作与志愿服务骨干奖学金",
-      description: "",
+      period: "2024–2025", type: "AWARD",
+      title: "本科生奖学金",
+      subtitle: "学习优秀奖学金 · 社会工作与志愿服务骨干奖学金",
+      role: "", description: "", result: "", stack: [],
       badge: "三等奖学金"
-    }, 
+    },
     {
-      year: "2025",
-      title: "CET-6 · 621",
-      description: "",
-      badge: "Language"
+      period: "2025", type: "CERTIFICATION",
+      title: "大学英语六级",
+      subtitle: "", role: "", description: "", result: "621 分", stack: [],
+      badge: "CET-6"
     }
   ],
-
   resources: [
     {
-      title: "WeRead Toolkit",
-      description: "围绕微信读书选文、模板化提示词、Markdown 导出与 AI 阅读工作流的浏览器插件。",
-      type: "Browser Extension",
-      url: "https://github.com/Exyeus/weread-web-assistant",
-      icon: "tool"
+      title: "WeRead Toolkit", type: "BROWSER EXTENSION",
+      description: "微信读书选文、模板提示词与 Markdown 导出，衔接 AI 阅读工作流。",
+      url: "https://github.com/Exyeus/weread-web-assistant"
     },
     {
-      title: "Theme Controller",
-      description: "用于按时间规则自动切换 Obsidian 主题，并可视化编辑主题 CSS 属性、创建快照与回滚的社区插件。",
-      type: "Obsidian Plugin",
-      url: "https://github.com/Exyeus/obsidian-theme-controller",
-      icon: "tool"
+      title: "Theme Controller", type: "OBSIDIAN PLUGIN",
+      description: "按时间切换主题，可视化编辑 CSS 属性，支持主题快照与回滚。",
+      url: "https://github.com/Exyeus/obsidian-theme-controller"
     }
   ]
-
 };

@@ -1,6 +1,6 @@
 # T_IM Personal Homepage
 
-一个完全静态、零构建的 GitHub 个人主页。它只使用 HTML、CSS 和原生 JavaScript，不需要 Node.js、npm、pnpm、打包器或 GitHub Actions。
+一个完全静态、零构建的 GitHub 个人主页。它只使用 HTML、CSS 和原生 JavaScript，运行与部署不需要 Node.js、打包器或 GitHub Actions。可选的本地 Swiss lint 使用 Node.js 20.19+ 和开发依赖。
 
 ## 目录结构
 
@@ -12,8 +12,12 @@
 ├── resources.html             # 资源工具页
 ├── .nojekyll                  # 让 GitHub Pages 原样发布静态文件
 ├── assets/
-│   ├── styles.css             # 全部视觉样式
-│   ├── app.js                 # 页面渲染、搜索、导航和文章弹窗
+│   ├── swiss-tokens.css       # Swiss 字体、行距、配色与间距 token
+│   ├── fonts.css              # 本地 Inter / JetBrains Mono 字体声明
+│   ├── fonts/                 # 字体文件、来源与 SIL OFL 许可
+│   ├── styles.css             # 共用 Swiss Editorial 组件与响应式布局
+│   ├── templates.js           # HTML 正文与浏览器共用的内容模板
+│   ├── app.js                 # 搜索、导航和文章弹窗增强
 │   ├── markdown.js            # 内置的轻量 Markdown 渲染器
 │   └── favicon.svg
 └── content/
@@ -24,10 +28,10 @@
 
 ## 本地预览
 
-Markdown 文件通过浏览器 `fetch` 读取，因此不要直接双击 `index.html`。在项目目录执行：
+HTML 自带完整正文，脚本不可用时仍能阅读主页和打开 Markdown 原文。文章弹窗通过浏览器 `fetch` 读取正文，请用本地 HTTP 服务预览：
 
 ```bash
-python -m http.server 8000
+python3 -m http.server 8000
 ```
 
 然后访问：
@@ -42,15 +46,23 @@ Python 3 通常已经预装在 Linux 与多数开发环境中。也可以使用 
 
 打开 `content/site.js`。其中所有内容均为普通 JavaScript 对象：
 
-- `profile`：姓名、介绍、标签、按钮和基本信息；
-- `about`：关于我的主题卡片；
-- `projects`：项目、竞赛、证书和阶段性成果；
+- `profile`：姓名、唯一身份说明、三个研究 / 工程方向与外部链接；
+- `about.focus`：三条具体关注点；`about.groups`：技术、学科与生活兴趣；
+- `projects`：时间、类型、实际项目名、资助 / 比赛副标题、角色、动作、成果、技术栈与徽章；
 - `resources`：项目、工具和资源链接；
-- `footer`：页脚文字。
 
-复制数组中的一个 `{ ... }` 对象即可增加条目，删除对象即可移除条目。注意相邻对象之间要保留英文逗号。
+项目时间仅填写真实已知的精度，没有月份时保留年份；`result` 和 `stack` 可以留空。Hero 只显示 `profile.links` 中已提供的外链，公开邮箱可用 `mailto:` 添加。
 
-保存后直接刷新对应页面即可预览：个人信息在 `index.html`、项目经历在 `projects.html`、资源工具在 `resources.html`。这些页面都从同一个 `content/site.js` 读取数据，不需要重复编辑 HTML。
+在对应列表中复制一个 `{ ... }` 对象即可增加条目，删除对象即可移除条目。注意相邻对象之间要保留英文逗号。
+
+修改内容后，在项目根目录同步 HTML 正文并检查：
+
+```bash
+npm run sync:content
+npm run lint
+```
+
+然后刷新预览：个人信息在 `index.html`、项目经历在 `projects.html`、资源工具在 `resources.html`。只需维护 `content/site.js` 和 `content/blogs.js`，不手动重复编辑 HTML 内容。同步工具会更新已提交 HTML 中的静态正文及脚本 / CSS 的内容版本；部署时仍直接发布 HTML，无需构建服务。
 
 ## 新增博客
 
@@ -81,7 +93,7 @@ content/blogs/my-new-post.md
 }
 ```
 
-页面会自动按日期倒序排列，并自动生成分类筛选按钮与搜索索引。
+运行 `npm run sync:content` 后刷新。文章按日期倒序排列；JavaScript 提供分类筛选和站内阅读，脚本不可用时「阅读」链接直接打开 Markdown 原文。
 
 ## 部署到 GitHub Pages
 
@@ -109,11 +121,21 @@ https://你的用户名.github.io/仓库名/
 
 代码中全部使用相对路径，因此两种部署方式都可正常工作。
 
-## 图标与设计
+## Swiss 设计与检查
 
-图标使用内嵌 SVG，采用 Fluent 2 风格的圆角、轻量线框视觉语言，不依赖外部 CDN。这样可以避免网络、版本和构建工具导致的图标加载失败。
+正式站点采用 Swiss Editorial：12 栏非对称网格、左 4 / 右 8 对齐、16px / 1.65 正文、本地 Inter 和 JetBrains Mono、功能性信号红与直角组件。四个板块依次为关于、经历、写作、工具；身份事实仅在首页展示一次。字体、行距、间距和配色集中在 `assets/swiss-tokens.css`，检查基线位于 `design/swiss.json`。
 
-主题颜色集中定义在 `assets/styles.css` 顶部的 `:root` 中。修改 `--accent`、`--bg`、`--text` 等变量即可整体换色。
+首次安装本地检查工具：
+
+```bash
+npm ci
+npx playwright install chromium
+npm run lint
+```
+
+以后更新内容或前端资源后先运行 `npm run sync:content`，再运行 `npm run lint`，会同时检查源码与四个页面在 320–1440px（七档宽度） 下的实际渲染、文章弹窗和分类操作。检查还覆盖禁用 JS、数据加载失败和旧数据缓存，防止页面只剩标题。静态正文或资源版本过期也会报错；只检查源码可用 `npm run lint:static`。修改检查器后运行 `npm test` 和 `npm run test:browser`。
+
+完整的字体 / 行距表、组件包调研、规则扩展方式和检查边界见 [DESIGN.md](DESIGN.md)。本地候选样式仍位于 Git 忽略的 `.local/style-atlas/`。
 
 ## 常见问题
 

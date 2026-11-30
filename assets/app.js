@@ -3,82 +3,54 @@
 
   const site = window.SITE_DATA;
   const blogs = window.BLOG_DATA || [];
-  if (!site) throw new Error("SITE_DATA 未加载，请检查 content/site.js。 ");
+  const valid = site?.profile && Array.isArray(site.profile.directions) && Array.isArray(site.profile.links)
+    && Array.isArray(site.about?.focus) && Array.isArray(site.about?.groups)
+    && site.about.groups.every(group => Array.isArray(group.items))
+    && Array.isArray(site.projects) && site.projects.every(project => Array.isArray(project.stack))
+    && Array.isArray(site.resources)
+    && (!document.querySelector("#blogList") || Array.isArray(window.BLOG_DATA));
+  if (!valid) {
+    console.warn("内容数据未加载或版本不匹配；保留 HTML 正文与原文链接。");
+    return;
+  }
 
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
-  const icon = (name) => `<svg aria-hidden="true"><use href="#icon-${name}"></use></svg>`;
-  const safeIcon = (name) => ["home", "award", "note", "tool", "github", "mail", "link", "arrow", "search", "external", "calendar", "tag"].includes(name) ? name : "link";
-  const isExternal = (url) => /^https?:\/\//i.test(url);
+  const templates = window.SITE_TEMPLATES;
+  if (!templates) {
+    console.warn("交互模板未加载；保留 HTML 正文与原文链接。");
+    return;
+  }
+  const { escapeHtml, formatDate } = templates;
 
   function renderProfile() {
     const profile = site.profile;
-    const brandName = $("#brandName");
-    const brandRole = $("#brandRole");
-    if (brandName) brandName.textContent = profile.name;
-    if (brandRole) brandRole.textContent = profile.role;
-
-    const heroName = $("#heroName");
-    if (!heroName) return;
-    document.title = `${profile.name} · Personal Homepage`;
-    $("#heroEyebrow").textContent = profile.eyebrow;
-    heroName.textContent = profile.name;
-    $("#heroIntro").textContent = profile.intro;
-    $("#statusText").textContent = profile.status;
-
-    $("#heroTags").innerHTML = profile.tags.map(tag => `<span class="hero-tag">${tag}</span>`).join("");
-    $("#profileFacts").innerHTML = profile.facts.map(item => `<div><dt>${item.label}</dt><dd>${item.value}</dd></div>`).join("");
-    $("#heroActions").innerHTML = profile.actions.map(action => {
-      const attrs = isExternal(action.url) ? ' target="_blank" rel="noreferrer"' : "";
-      return `<a class="action-button${action.primary ? " primary" : ""}" href="${action.url}"${attrs}>${icon(safeIcon(action.icon))}<span>${action.label}</span></a>`;
-    }).join("");
+    const brand = $("#brandName");
+    if (brand) brand.textContent = profile.name;
+    if (!$("#heroName")) return;
+    $("#heroName").textContent = profile.name;
+    $("#heroIdentity").textContent = profile.identity;
+    $("#heroDirections").innerHTML = templates.directions(profile.directions);
+    $("#heroActions").innerHTML = templates.links(profile.links);
   }
 
   function renderAbout() {
-    if (!$("#aboutGrid")) return;
-    const items = Array.isArray(site.about) ? site.about : [];
-    $("#aboutGrid").innerHTML = items.map((item, index) => `
-      <article class="about-card">
-        <div class="card-kicker"><span>${item.kicker}</span><span>0${index + 1}</span></div>
-        <h3>${item.title}</h3>
-        <p>${item.text}</p>
-      </article>
-    `).join("");
+    if (!$("#focusList")) return;
+    $("#focusList").innerHTML = templates.focus(site.about.focus);
+    $("#interestGroups").innerHTML = templates.groups(site.about.groups);
   }
 
   function renderProjects() {
-    if (!$("#projectsList")) return;
-    const items = Array.isArray(site.projects) ? site.projects : (site.honors || []);
-    $("#projectsList").innerHTML = items.map(item => `
-      <article class="timeline-item">
-        <div class="timeline-year">${item.year}</div>
-        <div class="timeline-body"><h3>${item.title}</h3><p>${item.description}</p></div>
-        <span class="timeline-badge">${item.badge}</span>
-      </article>
-    `).join("");
+    if ($("#projectsList")) $("#projectsList").innerHTML = templates.projects(site.projects);
   }
 
   function renderResources() {
-    if (!$("#resourceList")) return;
-    const items = Array.isArray(site.resources) ? site.resources : [];
-    $("#resourceList").innerHTML = items.map(item => {
-      const attrs = isExternal(item.url) ? ' target="_blank" rel="noreferrer"' : "";
-      return `<a class="resource-card" href="${item.url}"${attrs}>
-        <span class="resource-icon">${icon(safeIcon(item.icon))}</span>
-        <h3>${item.title}</h3>
-        <p>${item.description}</p>
-        <div class="resource-bottom"><span>${item.type}</span><span>Open ${icon(isExternal(item.url) ? "external" : "arrow")}</span></div>
-      </a>`;
-    }).join("");
+    if ($("#resourceList")) $("#resourceList").innerHTML = templates.resources(site.resources);
   }
 
   let currentCategory = "全部";
   let searchText = "";
   const customCategoryStorageKey = "tim-homepage-blog-custom-categories";
-
-  function escapeHtml(value) {
-    return String(value).replace(/[&<>"]/g, character => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[character]);
-  }
 
   function loadCustomCategories() {
     try {
@@ -108,7 +80,7 @@
     if (!$("#blogFilters")) return;
     $("#blogFilters").innerHTML = blogCategories().map(category => {
       const custom = customCategories.includes(category);
-      return `<span class="filter-pill-group"><button class="filter-pill${category === currentCategory ? " active" : ""}" type="button" data-category="${escapeHtml(category)}">${escapeHtml(category)}</button>${custom ? `<button class="filter-delete" type="button" data-delete-category="${escapeHtml(category)}" aria-label="删除分区 ${escapeHtml(category)}">×</button>` : ""}</span>`;
+      return `<span class="filter-pill-group"><button class="filter-pill${category === currentCategory ? " active" : ""}" type="button" data-category="${escapeHtml(category)}" aria-pressed="${category === currentCategory}">${escapeHtml(category)}</button>${custom ? `<button class="filter-delete" type="button" data-delete-category="${escapeHtml(category)}" aria-label="删除分区 ${escapeHtml(category)}">×</button>` : ""}</span>`;
     }).join("");
     $$(".filter-pill", $("#blogFilters")).forEach(button => {
       button.addEventListener("click", () => {
@@ -144,12 +116,6 @@
     });
   }
 
-  function formatDate(date) {
-    const value = new Date(`${date}T00:00:00`);
-    if (Number.isNaN(value.getTime())) return date;
-    return new Intl.DateTimeFormat("zh-CN", { year: "numeric", month: "short", day: "numeric" }).format(value);
-  }
-
   function filteredBlogs() {
     const query = searchText.trim().toLowerCase();
     return blogs.filter(blog => {
@@ -162,24 +128,17 @@
   function renderBlogs() {
     if (!$("#blogList")) return;
     const items = filteredBlogs();
-    $("#blogList").innerHTML = items.map(blog => `
-      <article class="blog-card" tabindex="0" role="button" data-file="${blog.file}" data-title="${blog.title}" data-date="${blog.date}" aria-label="阅读文章：${blog.title}">
-        <div class="blog-meta"><span>${icon("calendar")}${formatDate(blog.date)}</span><span>${blog.category}</span></div>
-        <h3>${blog.title}</h3>
-        <p>${blog.summary}</p>
-        <div class="blog-footer"><div class="blog-tags">${(blog.tags || []).map(tag => `<span>#${tag}</span>`).join("")}</div><span class="blog-open">${icon("arrow")}</span></div>
-      </article>
-    `).join("");
+    $("#blogList").innerHTML = templates.blogs(items);
     $("#blogEmpty").hidden = items.length !== 0;
-
-    $$(".blog-card", $("#blogList")).forEach(card => {
-      const open = () => openArticle(card.dataset.file, card.dataset.title, card.dataset.date);
-      card.addEventListener("click", open);
-      card.addEventListener("keydown", event => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          open();
-        }
+    $$(".blog-open").forEach(link => {
+      const dialog = $("#articleDialog");
+      if (!dialog || typeof dialog.showModal !== "function") return;
+      link.setAttribute("aria-haspopup", "dialog");
+      link.setAttribute("aria-controls", "articleDialog");
+      link.addEventListener("click", event => {
+        event.preventDefault();
+        const card = link.closest(".blog-row");
+        openArticle(card.dataset.file, card.dataset.title, card.dataset.date);
       });
     });
   }
@@ -187,9 +146,9 @@
   async function openArticle(file, title, date) {
     const dialog = $("#articleDialog");
     const content = $("#articleContent");
-    content.innerHTML = `<h1>${title}</h1><p class="markdown-byline">${formatDate(date)}</p><p>正在读取文章…</p>`;
+    content.innerHTML = `<h1>${escapeHtml(title)}</h1><p class="markdown-byline mono">${formatDate(date)}</p><p>正在读取文章…</p>`;
     dialog.showModal();
-    document.body.style.overflow = "hidden";
+    document.body.classList.add("article-open");
 
     try {
       const response = await fetch(file, { cache: "no-cache" });
@@ -198,23 +157,23 @@
       content.innerHTML = window.renderMarkdown(markdown);
       const firstHeading = $("h1", content);
       if (firstHeading) {
-        firstHeading.insertAdjacentHTML("afterend", `<p class="markdown-byline">${formatDate(date)}</p>`);
+        firstHeading.insertAdjacentHTML("afterend", `<p class="markdown-byline mono">${formatDate(date)}</p>`);
       } else {
-        content.insertAdjacentHTML("afterbegin", `<h1>${title}</h1><p class="markdown-byline">${formatDate(date)}</p>`);
+        content.insertAdjacentHTML("afterbegin", `<h1>${escapeHtml(title)}</h1><p class="markdown-byline mono">${formatDate(date)}</p>`);
       }
       content.scrollTop = 0;
     } catch (error) {
       const localHint = location.protocol === "file:"
-        ? "你正在直接双击 index.html。浏览器会阻止读取 Markdown 文件，请在目录中运行 python -m http.server 8000，再访问 http://localhost:8000。"
+        ? "你正在直接双击 index.html。浏览器会阻止读取 Markdown 文件，请在目录中运行 python3 -m http.server 8000，再访问 http://localhost:8000。"
         : "请检查文章文件路径以及文件是否已经提交到仓库。";
-      content.innerHTML = `<h1>${title}</h1><p class="markdown-byline">${formatDate(date)}</p><p>文章读取失败。</p><blockquote><p>${localHint}</p></blockquote><p><code>${String(error.message)}</code></p>`;
+      content.innerHTML = `<h1>${escapeHtml(title)}</h1><p class="markdown-byline mono">${formatDate(date)}</p><p>文章读取失败。</p><blockquote><p>${localHint}</p></blockquote><p><code>${escapeHtml(error.message)}</code></p>`;
     }
   }
 
   function closeArticle() {
     const dialog = $("#articleDialog");
     if (dialog.open) dialog.close();
-    document.body.style.overflow = "";
+    document.body.classList.remove("article-open");
   }
 
   function setupDialog() {
@@ -223,7 +182,7 @@
     $("#articleDialog").addEventListener("click", event => {
       if (event.target === $("#articleDialog")) closeArticle();
     });
-    $("#articleDialog").addEventListener("close", () => { document.body.style.overflow = ""; });
+    $("#articleDialog").addEventListener("close", () => { document.body.classList.remove("article-open"); });
   }
 
   function setupSearch() {
@@ -234,47 +193,49 @@
     });
   }
 
-  function setupNavigation() {
-    const sidebar = $("#sidebar");
-    const backdrop = $("#sidebarBackdrop");
-    const menuButton = $("#mobileMenuButton");
-
-    const setMenu = (open) => {
-      sidebar.classList.toggle("open", open);
-      backdrop.classList.toggle("show", open);
-      menuButton.setAttribute("aria-expanded", String(open));
-      menuButton.innerHTML = icon(open ? "close" : "menu");
+  function setupSectionNavigation() {
+    if (document.body.dataset.page !== "home") return;
+    const sections = $$("main > .editorial-section");
+    const links = $$(".primary-nav .nav-link");
+    let pending = false;
+    const update = () => {
+      const threshold = Math.max($(".site-header").offsetHeight, parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)) + 2;
+      let current = sections[0].id;
+      for (const section of sections) if (section.getBoundingClientRect().top <= threshold) current = section.id;
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+        const target = sections.find(section => `#${section.id}` === location.hash);
+        const rect = target && target.getBoundingClientRect();
+        current = rect && rect.bottom > threshold && rect.top < window.innerHeight ? target.id : sections[sections.length - 1].id;
+      }
+      links.forEach(link => {
+        const active = link.getAttribute("href") === `#${current}`;
+        link.classList.toggle("active", active);
+        if (active) link.setAttribute("aria-current", "location"); else link.removeAttribute("aria-current");
+      });
+      pending = false;
     };
-
-    menuButton.addEventListener("click", () => setMenu(!sidebar.classList.contains("open")));
-    backdrop.addEventListener("click", () => setMenu(false));
-    $$(".nav-link").forEach(link => link.addEventListener("click", () => setMenu(false)));
-
+    const schedule = () => {
+      if (!pending) { pending = true; requestAnimationFrame(update); }
+    };
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    window.addEventListener("hashchange", schedule);
+    update();
   }
 
   function init() {
     renderProfile();
-    const page = document.body.dataset.page
-      || ($("#aboutGrid") ? "home" : "")
-      || ($("#projectsList") ? "projects" : "")
-      || ($("#resourceList") ? "resources" : "")
-      || ($("#blogList") ? "blogs" : "");
-    if (page === "home") {
-      renderAbout();
-    } else if (page === "projects") {
-      renderProjects();
-    } else if (page === "resources") {
-      renderResources();
-    } else if (page === "blogs") {
-      renderBlogFilters();
-      renderBlogs();
-      setupCategoryManagement();
-      setupSearch();
-      setupDialog();
-    }
-    setupNavigation();
-    const footerText = $("#footerText");
-    if (footerText && site.footer) footerText.textContent = site.footer;
+    renderAbout();
+    renderProjects();
+    renderResources();
+    renderBlogFilters();
+    renderBlogs();
+    setupCategoryManagement();
+    setupSearch();
+    setupDialog();
+    setupSectionNavigation();
+    const toolbar = $("#blogToolbar");
+    if (toolbar) toolbar.hidden = false;
   }
 
   init();
